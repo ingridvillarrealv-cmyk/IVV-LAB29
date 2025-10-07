@@ -1,0 +1,33 @@
+---
+title: "LAB 29 (MD)"
+author: "Ingrid Villarreal V"
+date: "2025-10-07"
+output: html_document
+---
+
+Cargar paquetes
+```{r}
+library(data.table)
+library(dplyr)
+```
+
+Cargar datos
+```{r}
+data2013 <- read.csv("C:\\Users\\Ingrid\\Desktop\\Complejidad económica\\LAB 29\\greenR_2013.csv")
+data2013 <- as.data.table(data2013)
+```
+
+Verificar la clase del objeto
+```{r}
+class(data2013)
+```
+
+Sumar variable agrupada
+```{r}
+resultados2013 <- data2013 %>% 
+  group_by(location_name) %>% 
+  summarise(suma_GCI_2013 = sum(GCI_2013, na.rm = TRUE),
+            suma_GP_SINVCR = sum(GP_SINVCR, na.rm = TRUE),
+            suma_GCP_2013 = sum(GCP_2013, na.rm = TRUE),
+            count = n())
+```

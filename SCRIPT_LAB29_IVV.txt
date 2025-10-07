@@ -1,0 +1,22 @@
+#Instalar paquetes
+install.packages("data.table")
+install.packages("dplyr")
+
+#Cargar paquetes
+library(data.table)
+library(dplyr)
+
+#Cargar datos
+choose.files()
+
+#Crear objeto
+data2013 <- read.csv("C:\\Users\\Ingrid\\Desktop\\Complejidad económica\\LAB 29\\greenR_2013.csv")
+data2013 <- as.data.table(data2013)
+
+# Verificar la clase del objeto
+class(data2013)
+
+
+#Sumar variable agrupada
+
+
